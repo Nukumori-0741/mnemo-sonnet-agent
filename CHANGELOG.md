@@ -1,5 +1,37 @@
 # Changelog
 
+## 未发布（PC 端）
+
+- 新增 PC 端 `desktop/`：Tauri 2 壳 + Python sidecar 本地
+  服务真接 sea 核心，三栏工作台（会话/轨迹/记忆技能），
+  托盘常驻 + 定时 Sleep，模型渠道可配（本地 Gemma 端点/
+  自填 Key，未配规则后端明说）。CI 出 Windows NSIS/MSI。
+  sidecar 冒烟测试与界面截图验收通过；**未在 Windows
+  真机验证**，版本号待定。
+
+## 0.3.0（2026-12-31 大更新）
+
+大白话版：Mnemo 长出了手机端。Aura 的一句话事项入口与
+Mnemo 的记忆/技能/Agent/进化全套融合，离线跑在手机上。
+
+- 新增安卓端 `android/`（Aura 融合）：一句话 → 日程/待办/
+  提醒/笔记，到点通知；加事项自动进记忆并写时序事实，
+  完成记状态，解析卡显示 recall。
+- 模型 Google Gemma 3 1B（Gemma Terms of Use），Google
+  LiteRT-LM 本地推理；**首次下载约 557MB、SHA256 校验、
+  非真内置**，下载后离线；未下载时中文规则引擎兜底。
+- Mnemo 全模块 Kotlin 重写（新增约 2551 行）：四层记忆/
+  向量索引/双时序图谱/Sleep L1+L2/supersede、技能草稿
+  待审→验证上线→低成功率退休、Guard 注入消毒+熔断+预算、
+  工具白名单+工作区隔离、ReAct Agent+反思+技能路由、
+  进化 SFT 导出/黄金集/promote-rollback、DAG 编排真执行。
+- 边界明说：技能代码是受限 DSL 不是 Python（无 import/
+  文件/网络/循环，越界报错）；云端 API 后端与真训练未进
+  安卓端（SFT 导出 JSONL 去电脑训）。
+- 验证：全源码 kotlinc 编译通过，核心逻辑 JVM 自测 24 项
+  全过；**未真机验证**，assembleDebug 全量打包未在本机完成。
+- 版本号同步：`sea/__init__.py` 0.3.0，安卓 versionName 0.3.0。
+
 ## 0.2.0（2026-12-28 大更新）
 
 大白话版：记忆不再越记越乱，技能不再没审就上线，工具返回的
